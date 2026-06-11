@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bathroom Tile Calculator</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Bathroom Tile Calculator</p>
+        <h1>Bathroom Layout & Tile Estimator</h1>
+      </div>
+      <p class="intro">Enter millimeter dimensions for the floor, walls and door. The app estimates tile counts and renders a clean layout visualization.</p>
+    </header>
+
+    <main class="content-grid">
+      <section class="panel panel-form">
+        <form id="tile-form">
+          <div class="form-group split">
+            <div>
+              <h2>Floor</h2>
+              <label>Floor width (mm)
+                <input type="number" id="floor-width" min="1" value="2500" required />
+              </label>
+              <label>Floor length (mm)
+                <input type="number" id="floor-length" min="1" value="3200" required />
+              </label>
+            </div>
+            <div>
+              <h2>Floor tile</h2>
+              <label>Tile width (mm)
+                <input type="number" id="floor-tile-width" min="1" value="600" required />
+              </label>
+              <label>Tile length (mm)
+                <input type="number" id="floor-tile-length" min="1" value="600" required />
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group split">
+            <div>
+              <h2>Walls</h2>
+              <label>Wall height (mm)
+                <input type="number" id="wall-height" min="1" value="2400" required />
+              </label>
+            </div>
+            <div>
+              <h2>Wall tile</h2>
+              <label>Tile width (mm)
+                <input type="number" id="wall-tile-width" min="1" value="200" required />
+              </label>
+              <label>Tile height (mm)
+                <input type="number" id="wall-tile-height" min="1" value="400" required />
+              </label>
+            </div>
+          </div>
+
+          <fieldset class="door-group">
+            <legend>Door</legend>
+            <label>Door width (mm)
+              <input type="number" id="door-width" min="1" value="900" required />
+            </label>
+            <label>Door height (mm)
+              <input type="number" id="door-height" min="1" value="2100" required />
+            </label>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Calculate tiles</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel panel-results">
+        <div class="result-card">
+          <h2>Estimated material</h2>
+          <div id="results" class="results-grid">
+            <div class="result-item">
+              <p class="result-label">Floor tiles</p>
+              <p class="result-value">—</p>
+            </div>
+            <div class="result-item">
+              <p class="result-label">Wall tiles</p>
+              <p class="result-value">—</p>
+            </div>
+            <div class="result-item">
+              <p class="result-label">Waste allowance</p>
+              <p class="result-value">10%</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="visualization-card">
+          <div class="visualization-header">
+            <div>
+              <h2>Bathroom blueprint</h2>
+              <p>A schematic view of the floor and four walls.</p>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="bathroom-canvas" width="1000" height="700"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
